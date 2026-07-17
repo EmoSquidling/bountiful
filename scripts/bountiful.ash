@@ -976,9 +976,58 @@ string combat(int round, monster opp, string text) {
         }
       }
     // Free kill if we're doing that
-    } else if(useKill && item_amount($item[Power pill]) > 1 &&
-              get_property("_powerPillUses").to_int() < 20) {
-      return "item power pill";
+    } else if(useKill) {
+      if(have_skill($skill[Shattering Punch]) && get_property("_shatteringPunchUsed").to_int() < 3) {
+        return "skill Shattering Punch";
+      }
+      if(have_skill($skill[Gingerbread Mob Hit]) && !get_property("_gingerbreadMobHitUsed").to_boolean()) {
+        return "skill Gingerbread Mob Hit";
+      }
+      if(have_skill($skill[Chest X-Ray]) && get_property("_chestXRayUsed").to_int() < 3) {
+        return "skill Chest X-Ray";
+      }
+      if(have_skill($skill[Club \'Em Back in Time]) && get_property("_clubEmTimeUsed").to_int() < 5) {
+        return "skill Club 'Em Back in Time";
+      }
+      if(have_skill($skill[Fire the Jokester\'s Gun]) && !get_property("_jokesterGunUsed").to_boolean()) {
+        return "skill Fire the Jokester's Gun";
+      }
+      if(have_skill($skill[Asdon Martin: Missile Launcher]) && !get_property("_missileLauncherUsed").to_boolean() && get_fuel() >= 100) {
+        return "skill Asdon Martin: Missile Launcher";
+      }
+      if(have_skill($skill[Spit Jurassic Acid]) && have_effect($effect[Everything Looks Yellow]) == 0) {
+        return "skill Spit Jurassic Acid";
+      }
+      if(have_skill($skill[Darts: Aim for the Bullseye]) && have_effect($effect[Everything Looks Red]) == 0) {
+        return "skill Darts: Aim for the Bullseye";
+      }
+      if(have_skill($skill[Shocking Lick]) && get_property("shockingLickCharges").to_int() > 0) {
+        return "skill Shocking Lick";
+      }
+      if(have_skill($skill[BCZ: Sweat Bullets]) && get_property("_bczSweatBulletsCasts").to_int() < 4) {
+        return "skill BCZ: Sweat Bullets";
+      }
+      if(item_amount($item[replica bat-oomerang]) > 0) {
+        return "item replica bat-oomerang";
+      }
+      if(item_amount($item[Power pill]) > 1 && get_property("_powerPillUses").to_int() < 20) {
+        return "item power pill";
+      }
+      if(item_amount($item[shadow brick]) > 0 && get_property("_shadowBricksUsed").to_int() < 13) {
+        return "item shadow brick";
+      }
+      if(item_amount($item[powdered madness]) > 0 && get_property("_powderedMadnessUsed").to_int() < 5) {
+        return "item powdered madness";
+      }
+      if(item_amount($item[Daily Affirmation: Think Win-Lose]) > 0) {
+        return "item Daily Affirmation: Think Win-Lose";
+      }
+      if(item_amount($item[superduperheated metal]) > 0) {
+        return "item superduperheated metal";
+      }
+      if(item_amount($item[spitball]) > 0 && have_effect($effect[Everything Looks Yellow]) == 0) {
+        return "item spitball";
+      }
     }
   } else {
 
